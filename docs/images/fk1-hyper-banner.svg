@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="424" viewBox="0 0 1600 424" role="img" aria-labelledby="title">
+  <title id="title">EVA-GALAXY FK1-Hyper 1.0 Prototype by VTM Labs</title>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#081222"/><stop offset="0.57" stop-color="#111e3b"/><stop offset="1" stop-color="#0b1730"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#59c6ff"/><stop offset="0.52" stop-color="#8f84ff"/><stop offset="1" stop-color="#ce76ee"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#4469df" stop-opacity=".36"/><stop offset="1" stop-color="#13234c" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#7193cb" stroke-opacity=".09"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="1598" height="422" rx="20" fill="url(#bg)" stroke="#314763" stroke-width="2"/>
+  <rect x="1" y="1" width="1598" height="422" rx="20" fill="url(#grid)"/>
+  <ellipse cx="1268" cy="210" rx="350" ry="207" fill="url(#glow)"/>
+  <path d="M76 58H154" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="76" y="106" fill="#9fb4d5" font-size="24" font-weight="bold" letter-spacing="5">EVA-GALAXY</text>
+    <text x="72" y="200" fill="#f3f7ff" font-size="92" font-weight="bold" letter-spacing="-4">FK1-Hyper</text>
+    <text x="78" y="251" fill="#c6d6ef" font-size="31">Post-quantum communication</text>
+    <text x="78" y="295" fill="#9caecb" font-size="25">Continuous rekeying · Protected delivery</text>
+    <rect x="76" y="343" width="227" height="40" rx="7" stroke="#5279a9" fill="#142b49"/>
+    <text x="189.5" y="370" text-anchor="middle" fill="#d2e7ff" font-size="19" font-weight="bold" letter-spacing="1">1.0 PROTOTYPE</text>
+    <text x="329" y="370" fill="#b5c3da" font-size="20">Dr. Ralph Clayton · VTM Labs</text>
+  </g>
+  <g transform="translate(1260 212)">
+    <circle r="149" fill="#122342" fill-opacity=".29" stroke="#57769f" stroke-opacity=".47"/>
+    <circle r="121" fill="none" stroke="#466aab" stroke-opacity=".43" stroke-dasharray="3 9" stroke-width="2"/>
+    <circle r="92" fill="none" stroke="#6b8ceb" stroke-width="2" stroke-opacity=".64"/>
+    <ellipse rx="217" ry="69" transform="rotate(-27)" fill="none" stroke="url(#line)" stroke-width="3"/>
+    <ellipse rx="185" ry="80" transform="rotate(33)" fill="none" stroke="#7793f7" stroke-opacity=".78" stroke-width="2"/>
+    <circle cx="-192" cy="91" r="7" fill="#67d5ff" stroke="#d7f0ff" stroke-width="2"/>
+    <circle cx="158" cy="104" r="6" fill="#c197ff" stroke="#f3e7ff" stroke-width="2"/>
+    <circle cx="104" cy="-121" r="6" fill="#67d5ff" stroke="#d7f0ff" stroke-width="2"/>
+    <circle cx="-47" cy="-141" r="3" fill="#91aafc"/>
+    <circle cx="0" cy="0" r="64" fill="#0b1830" stroke="url(#line)" stroke-width="2.5"/>
+    <path d="M-21 -10V-27a21 21 0 0 1 42 0v17" stroke="#bce3ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="-32" y="-10" width="64" height="52" rx="10" fill="#193c64" stroke="#8bd6ff" stroke-width="3"/>
+    <circle cx="0" cy="7" r="5" fill="#d9efff"/>
+    <path d="M0 10V23" stroke="#d9efff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M1010 366h464" stroke="#506886" stroke-opacity=".5"/>
+</svg>
