@@ -1,0 +1,44 @@
+{
+  "format": "ECHO-R-local-chained-receipt-v1",
+  "session_digest": "c5cfacb16eac08ae8944cd72620da8b88579f80b719828e8ce7df18256bc0382",
+  "verified_signatures": 32,
+  "verified_predecessor_links": 14,
+  "checkpoints": [
+    {
+      "confirmed_epochs": 4,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 8,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 12,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 16,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 20,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 24,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 28,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 32,
+      "verdict": "AGREEMENT"
+    }
+  ],
+  "agreement": 8,
+  "incomplete": 0,
+  "conflict": 0,
+  "limitation": "Local laboratory assertions only. No external identity, epoch provenance, completeness, timing, attribution or fair exchange established."
+}

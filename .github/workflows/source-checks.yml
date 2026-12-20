@@ -1,0 +1,28 @@
+name: Source checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B ci/check_source.py
+      - name: Python policy tests
+        working-directory: sdk/python
+        run: python -B -m unittest -v test_managed test_stagebarrier
+      - name: Distribution notice and packaging tests
+        working-directory: release-tools
+        run: |
+          python -B -m unittest -v test_distribution_notice
+          python -B graphical-setup/test_payload_builder.py
+          python -B acceptance/test_audit_distribution.py

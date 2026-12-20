@@ -1,0 +1,29 @@
+=== RUN   TestEchoSeparateProcesses
+    echo_process_lab_test.go:233: client child:
+        === RUN   TestEchoSeparateWorker
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=2 agreement=1
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=6 agreement=2
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=10 agreement=3
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=14 agreement=4
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=18 agreement=5
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=22 agreement=6
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=26 agreement=7
+            echo_process_lab_test.go:193: client pid=6230 checkpoint=30 agreement=8
+        --- PASS: TestEchoSeparateWorker (1.54s)
+        PASS
+    echo_process_lab_test.go:233: server child:
+        === RUN   TestEchoSeparateWorker
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=2 agreement=1
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=6 agreement=2
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=10 agreement=3
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=14 agreement=4
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=18 agreement=5
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=22 agreement=6
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=26 agreement=7
+            echo_process_lab_test.go:193: server pid=6231 checkpoint=30 agreement=8
+        --- PASS: TestEchoSeparateWorker (1.55s)
+        PASS
+    echo_process_lab_test.go:270: two child processes, 8 matching checkpoint pairs, 32 signatures, 14 links, byte-identical exports
+--- PASS: TestEchoSeparateProcesses (1.59s)
+PASS
+ok  	github.com/umbra-novus-labs/eva-galaxy/evagalaxy	1.616s

@@ -1,0 +1,4 @@
+{
+  "A": {"Pub":"C:\\REPLACE\\public-a.pub","Key":"C:\\REPLACE\\private-a\\identity.key","Unlock":"C:\\REPLACE\\private-a\\identity.unlock","Audit":"C:\\REPLACE\\private-a\\audit","Bridge":"C:\\REPLACE\\bridge-a\\hvsignerbridge.exe"},
+  "B": {"Pub":"C:\\REPLACE\\public-b.pub","Key":"C:\\REPLACE\\private-b\\identity.key","Unlock":"C:\\REPLACE\\private-b\\identity.unlock","Audit":"C:\\REPLACE\\private-b\\audit","Bridge":"C:\\REPLACE\\bridge-b\\hvsignerbridge.exe"}
+}

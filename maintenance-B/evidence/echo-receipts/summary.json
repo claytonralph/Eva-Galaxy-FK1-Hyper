@@ -1,0 +1,12 @@
+{
+  "sessions": 2,
+  "agreements": 16,
+  "signatures": 64,
+  "links": 28,
+  "unchanged_parent_files": 93,
+  "changed_parent_files": [
+    "cmd/evagalaxy/echo_local.go",
+    "evagalaxy/echo_local.go"
+  ],
+  "repeated_review_equal": true
+}

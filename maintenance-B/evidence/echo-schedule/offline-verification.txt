@@ -1,0 +1,9 @@
+run-01: two standalone verifier executions, reports match, no checkpoint readiness files
+run-02: two standalone verifier executions, reports match, no checkpoint readiness files
+run-03: two standalone verifier executions, reports match, no checkpoint readiness files
+run-04: two standalone verifier executions, reports match, no checkpoint readiness files
+run-05: two standalone verifier executions, reports match, no checkpoint readiness files
+run-06: two standalone verifier executions, reports match, no checkpoint readiness files
+run-07: two standalone verifier executions, reports match, no checkpoint readiness files
+run-08: two standalone verifier executions, reports match, no checkpoint readiness files
+Distinct totals: [40, 160, 70]

@@ -1,0 +1,13 @@
+=== RUN   TestEchoOptInProcesses
+    echo_optin_lab_test.go:216: server child:
+        === RUN   TestEchoOptInWorker
+        --- PASS: TestEchoOptInWorker (0.73s)
+        PASS
+    echo_optin_lab_test.go:216: client child:
+        === RUN   TestEchoOptInWorker
+        --- PASS: TestEchoOptInWorker (0.74s)
+        PASS
+    echo_optin_lab_test.go:263: two child processes, enabled=false, 0 matching checkpoint pairs, 0 signatures, 0 links, byte-identical exports
+--- PASS: TestEchoOptInProcesses (0.74s)
+PASS
+ok  	github.com/umbra-novus-labs/eva-galaxy/evagalaxy	0.744s

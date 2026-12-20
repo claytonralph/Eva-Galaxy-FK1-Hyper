@@ -1,0 +1,152 @@
+# Eva-Galaxy 0.2.0 evidence — 2026-12-03T07:20:15Z — go1.24.7 linux/amd64 — Intel(R) Xeon(R) Processor @ 2.10GHz — 2 vCPU
+
+## gofmt / go vet
+clean
+
+## go test -race ./...
+?   	github.com/umbra-novus-labs/eva-galaxy/cmd/evagalaxy	[no test files]
+ok  	github.com/umbra-novus-labs/eva-galaxy/evagalaxy	4.993s
+ok  	github.com/umbra-novus-labs/eva-galaxy/fk1	5.524s
+
+## fk1 tests (verbose)
+--- PASS: TestSuitesMeetSameObjectives (0.02s)
+--- PASS: TestBadSuiteRejected (0.00s)
+--- PASS: TestConfirmedEpochsSemantics (0.00s)
+--- PASS: TestTurnSuppressionBounded (0.00s)
+--- PASS: TestHybridBindsBothSharedSecrets (0.00s)
+--- PASS: TestLC6Enforced (0.00s)
+--- PASS: TestRoundTripManyEpochs (0.05s)
+--- PASS: TestInFlightDataAcrossCutover (0.00s)
+--- PASS: TestSimultaneousTurns (0.02s)
+--- PASS: TestForwardSecrecy (0.00s)
+--- PASS: TestPostCompromiseSecurityPassive (0.00s)
+--- PASS: TestInjectionDetectedAtNextLock (0.00s)
+--- PASS: TestTruncationDetectedAtLock (0.00s)
+--- PASS: TestSequenceGapRejected (0.00s)
+--- PASS: TestActiveTurnHijack (0.00s)
+--- PASS: TestKEMBreakAloneInsufficient (0.00s)
+--- PASS: TestOldSignedTurnNotReplayable (0.00s)
+--- PASS: TestReplayRejected (0.00s)
+--- PASS: TestTamperRejected (0.00s)
+--- PASS: TestWireSizes (0.00s)
+--- PASS: TestH1TwoSidedDetection (0.00s)
+--- PASS: TestH1DroppedLockRBecomesTimeout (0.00s)
+--- PASS: TestH2InterruptedTurn (0.00s)
+--- PASS: TestH2ElapsedTimeBound (0.00s)
+--- PASS: TestH2StatusLifecycle (0.00s)
+--- PASS: TestH5DeliverySemantics (0.00s)
+--- PASS: TestH4KDFSuites (0.01s)
+--- PASS: TestH3CompositeCombiner (0.00s)
+--- PASS: TestH4PCSUnderV2Schedule (0.00s)
+--- PASS: TestPlacebo (0.33s)
+--- PASS: TestV02DualNestedTurns (0.01s)
+--- PASS: TestV02ResponderBlocksUntilFin (0.00s)
+--- PASS: TestV02TwoSidedDetection (0.00s)
+--- PASS: TestV02StolenInFlightTurn (0.00s)
+--- PASS: TestV02EncodingInjective (0.00s)
+--- PASS: TestV02TurnRateLimit (0.01s)
+--- PASS: TestV02NestedScheduleSensitivity (0.00s)
+--- PASS: TestV02ForgedFinRejected (0.00s)
+--- PASS: TestV02SimultaneousTurns (0.02s)
+--- PASS: TestVectors (0.00s)
+--- PASS: FuzzOpenRaw (0.00s)
+--- PASS: FuzzOpenAuthed (0.00s)
+--- PASS: FuzzUnpack (0.00s)
+ok  	github.com/umbra-novus-labs/eva-galaxy/fk1	0.513s
+count: 43 pass, 0 fail
+
+## evagalaxy tests (verbose)
+--- PASS: TestEndToEndConfirmedDeliveryAcrossTurns (0.37s)
+--- PASS: TestRecvReleasesOnlyConfirmedEpochs (1.00s)
+--- PASS: TestPinnedIdentityMismatchRejected (0.00s)
+--- PASS: TestPostQuantumKeyExchangeMandatory (0.00s)
+--- PASS: TestManualRekeyAndKeyFiles (0.01s)
+--- PASS: TestLC6RejectedAtConfig (0.00s)
+--- PASS: TestV02ProfileAndTurns (0.13s)
+--- PASS: TestV02PendingBytesBound (0.06s)
+--- PASS: TestV02SenderSelfLimits (0.07s)
+--- PASS: TestV02SendQueueBound (0.43s)
+--- PASS: TestV02CompositeTurnsWithFakePQ (0.08s)
+--- PASS: TestV02ProfileMismatchRejected (0.00s)
+--- PASS: TestV02WrongPQKeyIsAuthFailure (0.01s)
+--- PASS: TestV02PQKeyFiles (0.00s)
+--- PASS: TestV02NoPQWithoutGo127 (0.00s)
+--- PASS: TestV02RekeyFloodThrottledLocally (0.56s)
+ok  	github.com/umbra-novus-labs/eva-galaxy/evagalaxy	2.723s
+count: 16 pass, 0 fail
+
+## ML-DSA integration (tools/check_mldsa_shim.sh; stand-in with the documented Go 1.27 API)
+ok  	github.com/umbra-novus-labs/eva-galaxy/evagalaxy	2.809s
+
+## Placebo-controlled detection experiment (200 trials per scenario, seed 20261203)
+honest                     placebo n=200 evidence=0 ambiguous=0 clean=200
+drop-record                placebo n=200 evidence=0 ambiguous=200 clean=0
+duplicate-record           placebo n=200 evidence=0 ambiguous=200 clean=0
+reorder-record             placebo n=200 evidence=0 ambiguous=138 clean=62
+bit-flip                   placebo n=200 evidence=0 ambiguous=200 clean=0
+lost-TURN-RESP             placebo n=200 evidence=0 ambiguous=200 clean=0
+lost-TURN-FIN              placebo n=200 evidence=0 ambiguous=200 clean=0
+lost-LOCK_R                placebo n=200 evidence=0 ambiguous=200 clean=0
+stall-past-LockTimeout     placebo n=200 evidence=0 ambiguous=200 clean=0
+mitm-modify                attack  n=200 evidence=200 ambiguous=0 clean=0
+mitm-drop-reencrypt        attack  n=200 evidence=200 ambiguous=0 clean=0
+mitm-inject                attack  n=200 evidence=200 ambiguous=0 clean=0
+mitm-modify+block-LOCK_R   attack  n=200 evidence=200 ambiguous=0 clean=0
+naive-inject               attack  n=200 evidence=0 ambiguous=200 clean=0
+hijack-signed              attack  n=200 evidence=200 ambiguous=0 clean=0
+hijack-unsigned            attack  n=200 evidence=0 ambiguous=0 clean=200
+pooled benign-fault trials=1600; 95% upper bound on false-alarm rate if 0 alarms: 0.0019
+ok  	github.com/umbra-novus-labs/eva-galaxy/fk1	2.401s
+
+## Fuzzing (20 s per target)
+FuzzUnpack: fuzz: elapsed: 20s, execs: 988953 (46278/sec), new interesting: 0 (total: 12) ok  	github.com/umbra-novus-labs/eva-galaxy/fk1	20.065s 
+FuzzOpenRaw: fuzz: elapsed: 20s, execs: 311585 (14536/sec), new interesting: 2 (total: 11) ok  	github.com/umbra-novus-labs/eva-galaxy/fk1	20.046s 
+FuzzOpenAuthed: fuzz: elapsed: 21s, execs: 24904 (0/sec), new interesting: 27 (total: 45) ok  	github.com/umbra-novus-labs/eva-galaxy/fk1	21.012s 
+
+## Mutation check (tools/mutate.sh)
+M1 lock ignores epoch transcript: KILLED by TestSuitesMeetSameObjectives TestConfirmedEpochsSemantics TestInjectionDetectedAtNextLock TestTruncationDetectedAtLock TestH1TwoSidedDetection TestH1DroppedLockRBecomesTimeout TestH5DeliverySemantics TestH4KDFSuites TestPlacebo TestV02TwoSidedDetection 
+M2 turn signatures not verified: KILLED by TestActiveTurnHijack TestOldSignedTurnNotReplayable TestH3CompositeCombiner TestPlacebo TestV02ForgedFinRejected 
+M3 KEM secrets not in key schedule: KILLED by TestHybridBindsBothSharedSecrets TestPostCompromiseSecurityPassive 
+M4 chain not advanced one-way: KILLED by TestForwardSecrecy 
+M5 sending before peer lock: KILLED by TestInFlightDataAcrossCutover 
+M6 lock tags not checked: KILLED by TestSuitesMeetSameObjectives TestConfirmedEpochsSemantics TestInjectionDetectedAtNextLock TestTruncationDetectedAtLock TestH1TwoSidedDetection TestH1DroppedLockRBecomesTimeout TestH5DeliverySemantics TestH4KDFSuites TestPlacebo TestV02TwoSidedDetection 
+M7 old root key not used as salt: KILLED by TestKEMBreakAloneInsufficient 
+M8 signature not bound to epoch: KILLED by TestOldSignedTurnNotReplayable TestVectors 
+M9 X25519 half dropped: KILLED by TestHybridBindsBothSharedSecrets 
+M10 exposure bound not enforced on receive: KILLED by TestTurnSuppressionBounded 
+M11 epochs over-confirmed: KILLED by TestConfirmedEpochsSemantics TestH5DeliverySemantics 
+M12 responder lock withheld on mismatch (one-sided): KILLED by TestH1TwoSidedDetection TestV02TwoSidedDetection 
+M13 lock timeout not enforced: KILLED by TestH1DroppedLockRBecomesTimeout TestH2InterruptedTurn 
+M14 epoch age not enforced: KILLED by TestH2ElapsedTimeBound 
+M15 composite accepts either component: KILLED by TestH3CompositeCombiner 
+M16 epoch clock not reset on confirmation: KILLED by TestH2ElapsedTimeBound 
+M17 delivery mislabelled with later epoch: KILLED by TestH5DeliverySemantics 
+M18 tamper abort misclassified: KILLED by TestH1TwoSidedDetection TestPlacebo 
+M19 KDF suite selection ignored: KILLED by TestH4KDFSuites TestVectors 
+M20 v2 schedule: KEM secrets dropped from ikm: KILLED by TestHybridBindsBothSharedSecrets TestH4PCSUnderV2Schedule 
+M21 v2 schedule: ctx dropped from Expand labels: KILLED by TestH4PCSUnderV2Schedule TestVectors 
+M22 v2 schedule: X25519 half dropped: KILLED by TestHybridBindsBothSharedSecrets 
+M23 LC-6 not enforced: KILLED by TestLC6Enforced 
+M24 nested: KEM secrets skipped: KILLED by TestV02StolenInFlightTurn TestV02NestedScheduleSensitivity TestVectors 
+M25 nested: X25519 step skipped: KILLED by TestV02NestedScheduleSensitivity TestVectors 
+M26 nested: old root key not chained in: KILLED by TestV02NestedScheduleSensitivity TestVectors 
+M27 dual: initiator encapsulation dropped (both sides): KILLED by TestV02StolenInFlightTurn 
+M28 length checks before verify removed: KILLED by TestV02EncodingInjective 
+M29 signed turn message not length-prefixed: KILLED by TestV02EncodingInjective TestVectors 
+M30 peer turn-rate limit ignored: KILLED by TestV02TurnRateLimit 
+M31 dual responder sends before TURN-FIN: KILLED by TestV02ResponderBlocksUntilFin 
+M32 TURN-FIN signature not verified: KILLED by TestV02ForgedFinRejected 
+M33 ctx not bound to dual-KEM public values: KILLED by TestH4PCSUnderV2Schedule TestVectors 
+killed: 33 / 33
+
+## Benchmarks v0.1 vs v0.2 (medians of 5; docs/evidence/bench_*.txt / .csv; not regenerated by this script)
+benchmark,v0.1_median_ns,v0.1_MBps,v0.1_runs,v0.2_median_ns,v0.2_MBps,v0.2_runs,v0.2_over_v0.1
+BenchmarkConnConfirmedThroughput/16KiB,72456.0,226.12,5,57060.0,287.14,5,0.788
+BenchmarkConnConfirmedThroughput/1KiB,8062.0,127.02,5,7300.0,140.27,5,0.905
+BenchmarkConnRekeyLatency,1274634.0,,5,1519424.0,,5,1.192
+BenchmarkSealOpen16KiB,127674.0,128.33,5,125887.0,130.15,5,0.986
+BenchmarkSealOpen1KiB,12975.0,78.92,5,12514.0,81.83,5,0.964
+BenchmarkTurnSigned,883701.0,,5,742882.0,,5,0.841
+BenchmarkTurnUnsigned,639151.0,,5,575775.0,,5,0.901
+BenchmarkTurnV02Signed,,,0,1136783.0,,5,
+BenchmarkTurnV02Unsigned,,,0,818045.0,,5,

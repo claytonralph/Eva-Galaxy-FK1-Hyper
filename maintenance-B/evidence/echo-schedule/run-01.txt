@@ -1,0 +1,29 @@
+=== RUN   TestEchoScheduleProcesses
+    echo_schedule_lab_test.go:210: client child:
+        === RUN   TestEchoScheduleWorker
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=4 agreement=1
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=8 agreement=2
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=12 agreement=3
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=16 agreement=4
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=20 agreement=5
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=24 agreement=6
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=28 agreement=7
+            echo_schedule_lab_test.go:166: client pid=7665 checkpoint=32 agreement=8
+        --- PASS: TestEchoScheduleWorker (1.45s)
+        PASS
+    echo_schedule_lab_test.go:210: server child:
+        === RUN   TestEchoScheduleWorker
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=4 agreement=1
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=8 agreement=2
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=12 agreement=3
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=16 agreement=4
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=20 agreement=5
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=24 agreement=6
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=28 agreement=7
+            echo_schedule_lab_test.go:166: server pid=7664 checkpoint=32 agreement=8
+        --- PASS: TestEchoScheduleWorker (1.45s)
+        PASS
+    echo_schedule_lab_test.go:257: two child processes, enabled=true, 8 matching checkpoint pairs, 32 signatures, 14 links, byte-identical exports
+--- PASS: TestEchoScheduleProcesses (1.48s)
+PASS
+ok  	github.com/umbra-novus-labs/eva-galaxy/evagalaxy	1.478s

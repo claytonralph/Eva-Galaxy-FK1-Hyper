@@ -1,0 +1,23 @@
+Eva-Galaxy v0.2.0 · FK-1 continuous rekeying over hybrid post-quantum TLS 1.3 · RESEARCH PROTOTYPE, not reviewed
+server identity c24e37b4a11eea9304ff1263d74623a7
+client identity 3c41b5338c494203ea4a07c8ebf6d941
+handshake: TLS 1.3 + X25519MLKEM768 (hybrid post-quantum), both identities pinned, 3ms
+
+Negotiated turn profile: eva-galaxy/0.2+mldsa65
+#    reply (released only when confirmed) epoch   confirmed  turns
+0    echo: message 0              1       2          2
+1    echo: message 1              3       4          4
+2    echo: message 2              5       6          6
+3    echo: message 3              7       8          8
+4    echo: message 4              10      11         11
+5    echo: message 5              12      13         13
+6    echo: message 6              14      15         15
+7    echo: message 7              16      17         17
+8    echo: message 8              19      20         20
+9    echo: message 9              21      22         22
+10   echo: message 10             23      24         24
+11   echo: message 11             25      26         26
+
+12 messages, 26 epochs confirmed, 27 turns started by this side, 2.558s total.
+Each turn: ML-KEM-768 from BOTH sides + X25519, nested key schedule, signed by both identities,
+two-sided lock over every record of the closed epoch.

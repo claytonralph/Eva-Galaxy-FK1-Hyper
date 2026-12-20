@@ -1,0 +1,2 @@
+# Local qualification baseline; not an upstream security certification.
+cryptography==46.0.4

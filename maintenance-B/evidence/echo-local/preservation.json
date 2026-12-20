@@ -1,0 +1,8 @@
+{
+  "original_files_unchanged": 56,
+  "original_files_changed": [
+    "cmd/evagalaxy/main.go"
+  ],
+  "core_and_connection_implementation_unchanged": true,
+  "ordinary_build_echo_local_exit": 2
+}

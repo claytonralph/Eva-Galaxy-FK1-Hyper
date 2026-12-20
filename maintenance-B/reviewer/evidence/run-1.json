@@ -1,0 +1,45 @@
+{
+  "format": "ECHO-R-confirmed-observation-lab-review-v1",
+  "pins_sha256": "9053f4250aa90f33906369235a1f3e7cab308f6c3e5b7853cb652f02b9d4f545",
+  "observations_sha256": "8d755ac89426e67d145bb8057ff88203d71e20dba3168d82fa40293199cd04c3",
+  "session_digest": "5adf9da80b3a32a4610d11208dd0b8f9169811f9e892583b344db806c0b668aa",
+  "verified_signatures": 32,
+  "checkpoints": [
+    {
+      "confirmed_epochs": 2,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 4,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 6,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 8,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 10,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 12,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 14,
+      "verdict": "AGREEMENT"
+    },
+    {
+      "confirmed_epochs": 16,
+      "verdict": "AGREEMENT"
+    }
+  ],
+  "agreement": 8,
+  "incomplete": 0,
+  "conflict": 0,
+  "limitation": "Verified laboratory assertions only; no external identity ownership, epoch origin, absolute time, completeness or attribution established."
+}

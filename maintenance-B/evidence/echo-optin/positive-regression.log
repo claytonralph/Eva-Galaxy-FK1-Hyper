@@ -1,0 +1,8 @@
+=== RUN   TestRealPQIdentityRoundTrip
+    real_pq_test.go:38: real mldsa65 key round trip, 1952 public key bytes
+--- PASS: TestRealPQIdentityRoundTrip (0.00s)
+=== RUN   TestRealPQConfirmedDelivery
+    real_pq_test.go:85: profile=eva-galaxy/0.2+mldsa65 records=8 client_confirmed=16 server_confirmed=16 client_turns=16 server_turns=15
+--- PASS: TestRealPQConfirmedDelivery (0.45s)
+PASS
+ok  	github.com/umbra-novus-labs/eva-galaxy/evagalaxy	0.459s

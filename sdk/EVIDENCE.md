@@ -1,0 +1,2 @@
+# Evidence
+Historical TITANIUM evidence is preserved in the original HYPERVELOCITY V archive and must not be attributed to this revision. New measured results and failed/aborted runs are in the checkpoint `evidence/` folder and gate matrix. Source pins and binary manifests identify the corresponding inputs. Local Linux AMD64 only for native execution; Windows and Darwin cross-builds are not execution. See gate matrix for unexecuted tests. Do not infer proof closure or production certification from model tests.

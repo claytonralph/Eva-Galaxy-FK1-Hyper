@@ -1,0 +1,23 @@
+{
+  "compiler": "go1.27.3 linux/amd64",
+  "compiler_sha256": "5f5eb6d0b2fb6aa0bb5d5f8c5f1c944e0de955c925f0111af92a9d8f79680b5b",
+  "archive_sha256": "65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40",
+  "exit_code": 0,
+  "builds": [
+    {
+      "platform": "LINUX",
+      "file": "evagalaxy",
+      "sha256": "5a91fbeebe085e8dbbeaa5ac98f356aadf3ee19bcbfd0d082ff4adde9b484bc2",
+      "bytes": 8098042,
+      "matches_previous_release": true
+    },
+    {
+      "platform": "WINDOWS",
+      "file": "evagalaxy.exe",
+      "sha256": "d2c5c747c35a07bef85b7fadf2b64811de4fd5d129a89008f3308aa03e581465",
+      "bytes": 8270848,
+      "matches_previous_release": true
+    }
+  ],
+  "scope": "selected positive functional tests, native Linux loopback demo, Windows cross-compilation; no full suite or independent security review"
+}

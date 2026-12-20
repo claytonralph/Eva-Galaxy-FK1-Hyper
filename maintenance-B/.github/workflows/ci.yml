@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1" # weekly: mutation check and longer fuzzing
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # 1.24: classical turn signatures; 1.27: compiles crypto/mldsa (composite PQ signatures)
+        go: ["1.24.x", "1.27.x"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - name: PQ build check
+        run: |
+          go run ./cmd/evagalaxy version
+          if go run ./cmd/evagalaxy keygen -name /tmp/ci -pq; then echo "ML-DSA available"; else echo "ML-DSA not available on this toolchain"; fi
+      - name: ML-DSA integration against the documented API (pre-1.27 toolchains)
+        if: matrix.go == '1.24.x'
+        run: bash tools/check_mldsa_shim.sh
+      - name: Placebo-controlled detection experiment (200 trials per scenario)
+        run: EVA_PLACEBO=1 EVA_PLACEBO_N=200 go test -count=1 -run TestPlacebo ./fk1/
+      - name: Short fuzzing
+        run: |
+          for f in FuzzUnpack FuzzOpenRaw FuzzOpenAuthed; do go test -run '^$' -fuzz "^$f\$" -fuzztime 20s ./fk1/; done
+  mutation:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.x"
+      - name: Every mutant must be killed
+        run: |
+          bash tools/mutate.sh | tee mutation.txt
+          ! grep -E "SURVIVED|PATTERN MISSING|BUILD FAILED" mutation.txt

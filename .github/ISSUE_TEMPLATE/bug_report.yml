@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible application or installer issue
+title: "[Bug] "
+body:
+  - type: textarea
+    id: platform
+    attributes:
+      label: Platform and version
+      description: Operating system, architecture, build revision and installer type.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Actual and expected results
+      description: Include non-secret error details; never attach private keys or unlock files.
+    validations:
+      required: true

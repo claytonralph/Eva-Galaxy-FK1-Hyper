@@ -1,0 +1,16 @@
+=== RUN   TestArchivedSessions
+=== RUN   TestArchivedSessions/1
+=== RUN   TestArchivedSessions/2
+=== RUN   TestArchivedSessions/3
+--- PASS: TestArchivedSessions (0.02s)
+    --- PASS: TestArchivedSessions/1 (0.01s)
+    --- PASS: TestArchivedSessions/2 (0.01s)
+    --- PASS: TestArchivedSessions/3 (0.01s)
+=== RUN   TestSingleObservation
+--- PASS: TestSingleObservation (0.00s)
+=== RUN   TestEmptyCollection
+--- PASS: TestEmptyCollection (0.00s)
+=== RUN   TestMissingPins
+--- PASS: TestMissingPins (0.00s)
+PASS
+ok  	eva-galaxy/echo-observation-review	0.028s

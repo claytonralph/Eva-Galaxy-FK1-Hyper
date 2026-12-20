@@ -1,0 +1,9 @@
+{
+  "parent_sha256": "913fa266956eba644b93bbed88966f2a48d67ea70b34414a140ab5f0033135aa",
+  "original_payloads": 115,
+  "unchanged": 113,
+  "changed": [
+    "cmd/evagalaxy/echo_local.go",
+    "evagalaxy/echo_local.go"
+  ]
+}

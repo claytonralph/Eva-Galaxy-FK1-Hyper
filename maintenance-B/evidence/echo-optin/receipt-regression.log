@@ -1,0 +1,12 @@
+=== RUN   TestSavedLocalSessions
+=== RUN   TestSavedLocalSessions/1
+=== RUN   TestSavedLocalSessions/2
+--- PASS: TestSavedLocalSessions (0.01s)
+    --- PASS: TestSavedLocalSessions/1 (0.01s)
+    --- PASS: TestSavedLocalSessions/2 (0.00s)
+=== RUN   TestOnePartyExport
+--- PASS: TestOnePartyExport (0.00s)
+=== RUN   TestEmptyExport
+--- PASS: TestEmptyExport (0.00s)
+PASS
+ok  	github.com/umbra-novus-labs/eva-galaxy/internal/echoreceipt	0.017s

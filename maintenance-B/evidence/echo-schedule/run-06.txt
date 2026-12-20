@@ -1,0 +1,12 @@
+=== RUN   TestEchoScheduleProcesses
+    echo_schedule_lab_test.go:210: client child:
+        === RUN   TestEchoScheduleWorker
+        --- PASS: TestEchoScheduleWorker (0.76s)
+        PASS
+    echo_schedule_lab_test.go:210: server child:
+        === RUN   TestEchoScheduleWorker
+        --- PASS: TestEchoScheduleWorker (0.76s)
+        PASS
+    echo_schedule_lab_test.go:257: two child processes, enabled=false, 0 matching checkpoint pairs, 0 signatures, 0 links, byte-identical exports
+--- PASS: TestEchoScheduleProcesses (0.77s)
+PASS

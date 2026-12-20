@@ -1,0 +1,5 @@
+4daa3d78f030ecf81fc13c67aa9b68a14d17c414ee26f682b9ddc53834298d2e  /mnt/data/EVA-GALAXY-ECHO-R-CONFIRMED-OBSERVATIONS.zip
+722bae2314b6dc8901f503e35154d0931aaccb90a096e936ed4a8dc5b2e81b43  /mnt/data/EVA-GALAXY-ECHO-R-OFFLINE-LAB01-SOURCE.zip
+d69b37fa22e7126237d35e792383f28627eb4fddb8b11e05bcb1a65e403534ae  /mnt/data/EVA-GALAXY-Cumulative-Research-Archive-Notes14-20.zip
+5f5eb6d0b2fb6aa0bb5d5f8c5f1c944e0de955c925f0111af92a9d8f79680b5b  /tmp/eva024-toolchain/go/bin/go
+go version go1.27.3 linux/amd64

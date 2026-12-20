@@ -1,0 +1,7 @@
+EVA-GALAXY FK1-Hyper 1.0 Prototype
+
+Development setup candidate for a freshly built managed desktop.
+This wizard installs only desktop files and shortcuts. It does not provision
+the privileged durability broker or separate signer identity. Full application
+operation requires independently reviewed managed deployment.
+Do not use this candidate on a personal or production system before qualification.

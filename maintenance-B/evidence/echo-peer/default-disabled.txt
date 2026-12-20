@@ -1,0 +1,8 @@
+Eva-Galaxy v0.2.0 · FK-1 continuous rekeying over hybrid post-quantum TLS 1.3 · RESEARCH PROTOTYPE, not reviewed
+
+Usage:
+  evagalaxy keygen -name NAME [-pq]                 write NAME.key (private) and NAME.pub
+  evagalaxy server -listen ADDR -key K -peer P      accept a pinned peer; echo confirmed messages
+  evagalaxy client -connect ADDR -key K -peer P     send stdin lines; print confirmed replies
+  evagalaxy demo [-pq]                              run server and client in one process
+  evagalaxy version

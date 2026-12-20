@@ -1,0 +1,15 @@
+EVA-GALAXY HYPERVELOCITY FK-1
+VTM Labs
+
+The project-owned HYPERVELOCITY integration and application source are
+provided under the Apache License, Version 2.0, as directed by the project
+owner. 
+
+The canonical FK-1 maintenance-B module is included unchanged and retains
+its original licence and attribution. Its original NOTICE follows:
+
+Eva-Galaxy
+Copyright 2026 Umbra Novus Labs
+
+This product includes software developed by Umbra Novus Labs.
+It uses only the Go standard library.

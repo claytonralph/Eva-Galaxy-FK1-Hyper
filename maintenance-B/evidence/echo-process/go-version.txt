@@ -1,0 +1,2 @@
+go version go1.27.3 linux/amd64
+5f5eb6d0b2fb6aa0bb5d5f8c5f1c944e0de955c925f0111af92a9d8f79680b5b  /tmp/eva-peer-go/go/bin/go

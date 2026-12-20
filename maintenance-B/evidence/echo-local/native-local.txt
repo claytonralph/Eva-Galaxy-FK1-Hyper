@@ -1,0 +1,11 @@
+sample 1: matching confirmed count 2
+sample 2: matching confirmed count 4
+sample 3: matching confirmed count 6
+sample 4: matching confirmed count 8
+sample 5: matching confirmed count 10
+sample 6: matching confirmed count 12
+sample 7: matching confirmed count 14
+sample 8: matching confirmed count 16
+records=8 checkpoint_pairs=8 signatures=32 (verification separate)
+Saved local confirmed observations and separate sample public pins.
+Laboratory format only; no negotiated peer receipt exchange or external identity assurance.

@@ -1,0 +1,159 @@
+name: Native qualification
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Native qualification target
+        type: choice
+        options:
+          - both
+          - linux
+          - windows
+        default: both
+      windows_desktop_build:
+        description: Build the native managed Windows desktop and GUI setup candidate (no privileged install)
+        type: boolean
+        default: true
+permissions:
+  contents: read
+env:
+  GOTOOLCHAIN: local
+  GOWORK: off
+  GOPROXY: off
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  linux:
+    if: inputs.target != 'windows'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Runtime and display dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libtk8.6
+          python -m pip install -r dependencies/requirements-linux-cpython313.txt
+          python -c "import tkinter; print(tkinter.TkVersion)"
+      - name: Canonical integrity
+        run: python -B ci/check_source.py
+      - name: Build native executables
+        run: |
+          mkdir -p build/evidence build/bin
+          go version | tee build/evidence/go-version.txt
+          export CGO_ENABLED=0
+          cd sdk
+          for app in hypervelocity eva-signerd evchannel-auditscan; do
+            go build -trimpath -buildvcs=false -o "../build/bin/$app" "./cmd/$app"
+          done
+          cd ../build/bin
+          sha256sum * > ../evidence/native-binary-sha256.txt
+      - name: Canonical Go regression
+        working-directory: maintenance-B
+        run: |
+          set -o pipefail
+          go test -count=1 -timeout 25m -v ./... 2>&1 | tee ../build/evidence/canonical-tests.txt
+      - name: Hyper Go regression and static analysis
+        working-directory: sdk
+        run: |
+          set -o pipefail
+          go vet ./... 2>&1 | tee ../build/evidence/sdk-vet.txt
+          go test -count=1 -timeout 35m -v ./... 2>&1 | tee ../build/evidence/sdk-tests.txt
+      - name: Native GUI, installed consumer and installer fixture
+        run: |
+          set -o pipefail
+          xvfb-run -a python -B sdk/python/test_family_ui.py build/bin/hypervelocity build/bin/eva-signerd 2>&1 | tee build/evidence/gui-layout.txt
+          xvfb-run -a python -B ci/test_linux_installer.py build/bin build/evidence 2>&1 | tee build/evidence/linux-setup.txt
+      - name: Preserve scoped qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-native-evidence
+          path: build/evidence/
+          if-no-files-found: warn
+          retention-days: 14
+  windows-source:
+    if: inputs.target != 'linux'
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - name: Verify source and build native default path
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/evidence | Out-Null
+          python -B ci/check_source.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go version | Tee-Object build/evidence/go-version.txt
+          Push-Location sdk
+          go build ./...
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go test ./channel -run '^TestWindowsDefaultProtectedFailClosed$' -count=1 -v 2>&1 | Tee-Object ../build/evidence/windows-default-refusal.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go test -tags hvwindowsstorage,hvwindowsbroker ./cmd/hvstagebarrier ./cmd/hvsignerbridge -count=1 -v 2>&1 | Tee-Object ../build/evidence/windows-managed-policy.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go build -tags hvwindowsstorage,hvwindowsbroker ./...
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+      - name: Managed launcher policy tests
+        working-directory: installer-managed/managed-launcher
+        shell: pwsh
+        run: |
+          go test -v -count=1 ./... 2>&1 | Tee-Object ../../build/evidence/managed-launcher.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve Windows source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-source-evidence
+          path: build/evidence/
+          if-no-files-found: warn
+          retention-days: 14
+  windows-desktop:
+    if: inputs.target != 'linux' && inputs.windows_desktop_build
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - name: Acquire pinned dependencies and build native desktop
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/evidence | Out-Null
+          python -B ci/check_source.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B release-tools/acquire_native_inputs.py build/native-inputs 2>&1 | Tee-Object build/evidence/acquisition.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & build/native-inputs/venv/Scripts/python.exe -B release-tools/build_native_desktop.py build/native-output --go build/native-inputs/go/bin/go.exe --dependency-provenance build/native-inputs/provenance.json --windows-broker 2>&1 | Tee-Object build/evidence/managed-build.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve native build evidence (not release files)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-native-build-evidence
+          path: |
+            build/evidence/
+            build/native-output/evidence/
+          if-no-files-found: warn
+          retention-days: 14

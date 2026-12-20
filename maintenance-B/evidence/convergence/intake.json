@@ -1,0 +1,10 @@
+{
+  "original_entries": 45,
+  "unchanged_original": 44,
+  "changed_original": [
+    "eva-galaxy/cmd/evagalaxy/main.go"
+  ],
+  "patch_payloads_verified": 8,
+  "original_archive_sha256": "0475bd19e93888baf9c1f0948460608b8fc5f1062bc734e948280c6f18774fc7",
+  "patch_archive_sha256": "84e4d27f8abfebfdb5b5080b0ee65d4c55f96cc6cbbbc6c64b29bf24f7ca32be"
+}

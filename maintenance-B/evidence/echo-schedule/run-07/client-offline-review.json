@@ -1,0 +1,11 @@
+{
+  "format": "ECHO-R-local-chained-receipt-v1",
+  "session_digest": "",
+  "verified_signatures": 0,
+  "verified_predecessor_links": 0,
+  "checkpoints": [],
+  "agreement": 0,
+  "incomplete": 0,
+  "conflict": 0,
+  "limitation": "Local laboratory assertions only. No external identity, epoch provenance, completeness, timing, attribution or fair exchange established."
+}

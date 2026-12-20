@@ -1,0 +1,12 @@
+sample 1: matching confirmed count 2
+sample 2: matching confirmed count 6
+sample 3: matching confirmed count 10
+sample 4: matching confirmed count 14
+sample 5: matching confirmed count 18
+sample 6: matching confirmed count 22
+sample 7: matching confirmed count 26
+sample 8: matching confirmed count 30
+records=8 checkpoint_pairs=8 signatures=32 (verification separate)
+local receipt messages exchanged=16; both endpoint views verified
+Saved chained local checkpoint receipts and separate sample public pins.
+Laboratory format only; no network negotiation or external identity assurance.
