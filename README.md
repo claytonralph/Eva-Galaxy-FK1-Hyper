@@ -9,7 +9,9 @@
   <a href="#desktop-application"><b>Application</b></a> ·
   <a href="#technology"><b>Technology</b></a> ·
   <a href="#release-availability"><b>Releases</b></a> ·
-  <a href="#developer-resources"><b>SDK &amp; development</b></a> ·
+  <a href="#developer-resources"><b>SDK</b></a> ·
+  <a href="#scientific-publications"><b>Research</b></a> ·
+  <a href="#eva-galaxy-ecosystem"><b>Ecosystem</b></a> ·
   <a href="#support-vtm-labs"><b>Support</b></a>
 </div>
 
@@ -84,6 +86,22 @@ Explore the [architecture overview](docs/ARCHITECTURE.md), [canonical FK-1 speci
 
 The reference native Go toolchain is **1.27.3**. The Hyper SDK is included as source, with existing module identifiers preserved; a separate Hyper registry package has not been published.
 
+### Original FK-1 developer distribution
+
+<div align="center">
+  <a href="https://github.com/claytonralph/Eva-Galaxy-FK01/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/FK--1-Master%20SDK-496aa2?style=for-the-badge" alt="Original FK-1 Master SDK"></a>
+  <a href="https://pypi.org/project/eva-fk1/0.1.2/"><img src="https://img.shields.io/pypi/v/eva-fk1?style=for-the-badge&amp;label=FK-1%20PyPI" alt="Original FK-1 Python adapter on PyPI"></a>
+  <a href="https://pkg.go.dev/github.com/claytonralph/Eva-Galaxy-FK01/fk1"><img src="https://pkg.go.dev/badge/github.com/claytonralph/Eva-Galaxy-FK01/fk1.svg" alt="Original FK-1 Go reference"></a>
+</div>
+
+| Distribution | Version | Resources |
+| --- | --- | --- |
+| Go library | 0.1.2 | [Source release](https://github.com/claytonralph/Eva-Galaxy-FK01/releases/tag/v0.1.2) · [FK-1 core reference](https://pkg.go.dev/github.com/claytonralph/Eva-Galaxy-FK01@v0.1.2/fk1) · [Transport reference](https://pkg.go.dev/github.com/claytonralph/Eva-Galaxy-FK01@v0.1.2/evagalaxy) |
+| Python adapter | 0.1.2 | [PyPI package](https://pypi.org/project/eva-fk1/0.1.2/) · [Developer API](https://github.com/claytonralph/Eva-Galaxy-FK01/blob/main/docs/DEVELOPER-API.md) |
+| Master SDK | 0.1.1 | [Go and Python source, native tools and offline assets](https://github.com/claytonralph/Eva-Galaxy-FK01/releases/tag/v0.1.1) |
+
+These distributions belong to the standalone FK-1 project, not the new FK1-Hyper channel SDK. Consult the [original developer repository](https://github.com/claytonralph/Eva-Galaxy-FK01) for build, dependency and native runtime requirements.
+
 Contributions and independent technical review are welcome. See [Contributing](CONTRIBUTING.md) and [Source baseline](docs/SOURCE-BASELINE.md).
 
 ## Security
@@ -92,25 +110,53 @@ FK1-Hyper 1.0 is a prototype and is not yet qualified for confidential or produc
 
 ## EVA-GALAXY ecosystem
 
-| Project | Focus |
+<p align="center">
+  <img src="docs/images/fk1-hyper-ecosystem.svg" alt="VTM Labs EVA-GALAXY ecosystem: GUARDIAN, FK-1 SDK, KEYFORGE, VAULT 2.0 and FK1-Hyper, with scientific publications." width="100%">
+</p>
+
+| Project | Focus | Public resources |
+| --- | --- | --- |
+| [EVA-GALAXY](https://github.com/claytonralph/Eva-Galaxy) | Original Flying Key architecture and research | [Architecture](https://github.com/claytonralph/Eva-Galaxy/blob/main/docs/ARCHITECTURE.md) · [Research](https://github.com/claytonralph/Eva-Galaxy/blob/main/docs/RESEARCH.md) |
+| [GUARDIAN](https://github.com/claytonralph/Eva-Galaxy/releases/tag/v1.0.1) | Original FK-1 communications application | [Release 1.0.1](https://github.com/claytonralph/Eva-Galaxy/releases/tag/v1.0.1) · [User guide](https://github.com/claytonralph/Eva-Galaxy/blob/main/USER-GUIDE.md) |
+| [FK-1 Developer SDK](https://github.com/claytonralph/Eva-Galaxy-FK01) | Native Go library, Python adapter and CLI tools | [Go reference](https://pkg.go.dev/github.com/claytonralph/Eva-Galaxy-FK01/fk1) · [PyPI](https://pypi.org/project/eva-fk1/) |
+| [KEYFORGE 1.0](https://github.com/claytonralph/Eva-Galaxy-KEYFORGE) | Cryptographic randomness, extraction and entropy engineering | [Releases](https://github.com/claytonralph/Eva-Galaxy-KEYFORGE/releases/tag/v1.0.0-experimental) · [Go](https://pkg.go.dev/github.com/claytonralph/Eva-Galaxy-KEYFORGE/sdk/go/keyforge) · [PyPI](https://pypi.org/project/eva-genesis-keyforge/1.0.0rc2/) |
+| [VAULT 2.0](https://github.com/claytonralph/EVA-Galaxy--VAULT) | Encrypted archiving and authenticated archive exchange | [Releases](https://github.com/claytonralph/EVA-Galaxy--VAULT/releases/tag/v2.0.0) · [Go](https://pkg.go.dev/github.com/claytonralph/EVA-Galaxy--VAULT/sdk/go@v0.2.0) · [PyPI](https://pypi.org/project/eva-vault/2.0.0/) |
+| **FK1-Hyper** | Dedicated Hyper channel SDK and encrypted communications | [Source](https://github.com/claytonralph/Eva-Galaxy-FK1-Hyper) · [Release qualification](CURRENT-RELEASE-GATES.md) |
+
+## Scientific publications
+
+**EVA-GALAXY: Flying Key (FK-1)**  
+*A post-quantum cryptographic architecture for continuous hybrid key renewal and authenticated application agreement*  
+Dr. Ralph Clayton, VTM Labs.
+
+| Publication | Access |
 | --- | --- |
-| [EVA-GALAXY](https://github.com/claytonralph/Eva-Galaxy) | Original FK-1 communications ecosystem |
-| [FK-1 SDK](https://github.com/claytonralph/Eva-Galaxy-FK01) | Standalone canonical FK-1 developer project |
-| [GUARDIAN](https://github.com/claytonralph/Eva-Galaxy/releases/tag/v1.0.1) | Original EVA-GALAXY application |
-| [EVA-GALAXY VAULT](https://github.com/claytonralph/Eva-Galaxy-Vault) | Encrypted archiving and file protection |
+| FK-1 technical white paper | [PDF](https://github.com/claytonralph/Eva-Galaxy/blob/main/publications/EVA-GALAXY-White-Paper-v1.0.pdf) · [Zenodo](https://zenodo.org/records/24844622) |
+| EVA-GALAXY consolidated research | [Zenodo](https://zenodo.org/records/24853925) |
+| FK-1 publication details | [Bibliography](https://github.com/claytonralph/Eva-Galaxy/blob/main/docs/REFERENCES.md) · [Citation metadata](https://github.com/claytonralph/Eva-Galaxy/blob/main/CITATION.cff) · [Publication rights](https://github.com/claytonralph/Eva-Galaxy/blob/main/publications/RIGHTS.md) |
+| KEYFORGE scientific white paper | [PDF](https://github.com/claytonralph/Eva-Galaxy-KEYFORGE/blob/main/docs/EVA-GALAXY-KEYFORGE-1.0-White-Paper%20FINAL.pdf) |
+| VAULT 2.0 scientific paper and software archive | [Zenodo deposit](https://doi.org/10.5281/zenodo.25102761) |
 
-### Scientific publications
-
-- [EVA-GALAXY technical white paper](https://zenodo.org/records/24844622)
-- [EVA-GALAXY consolidated scientific research](https://zenodo.org/records/24853925)
-
-These are publications of the parent EVA-GALAXY programme, not claims of a separate FK1-Hyper paper or security certification.
+These are publications of the wider EVA-GALAXY programme, not claims of a separate FK1-Hyper paper or independent security certification. The publications retain their respective licences.
 
 ## Support VTM Labs
 
-VTM Labs develops independent scientific research and open-source cryptographic engineering. Support the continued development of the EVA-GALAXY ecosystem and its laboratory infrastructure.
+VTM Labs develops independent scientific research and open-source cryptographic engineering. Voluntary contributions support open-source development, laboratory hardware acquisition and further research.
 
-**[Visit VTM Labs](https://vtmlabs.top/)** · **[Support the EVA-GALAXY project](https://github.com/claytonralph/Eva-Galaxy#support-vtm-labs)**
+<p align="center">
+  <a href="https://vtmlabs.top/"><img src="https://img.shields.io/badge/Visit-VTM%20Labs-496aa2?style=for-the-badge" alt="VTM Labs website"></a>
+  <a href="https://github.com/claytonralph/Eva-Galaxy#support-vtm-labs"><img src="https://img.shields.io/badge/Support-EVA--GALAXY-6755a4?style=for-the-badge" alt="Support the EVA-GALAXY project"></a>
+</p>
+
+### Cryptocurrency donations
+
+| Cryptocurrency | Donation address |
+| --- | --- |
+| Zcash (ZEC) | `t1g4FKjmc4jxvVKZVRYesgHjzryFJx7SwPE` |
+| Bitcoin (BTC) | `bc1qtwyqjs53ea3hfhnwer49zag5w6wnqezf3rljxp` |
+| Litecoin (LTC) | `ltc1qhsjqh3lt6uvg6h7upx959rkml070yk7ul99f9m` |
+
+Use the corresponding native cryptocurrency network and verify the address against the [original EVA-GALAXY donation information](https://github.com/claytonralph/Eva-Galaxy#support-vtm-labs) before sending. Contributions are entirely voluntary.
 
 ---
 
@@ -119,3 +165,4 @@ VTM Labs develops independent scientific research and open-source cryptographic 
   <br>
   <a href="LICENSE">Apache License 2.0</a> · <a href="NOTICE">Attribution</a> · <a href="THIRD-PARTY.md">Third-party licences</a>
 </div>
+
