@@ -7,7 +7,13 @@ import (
 )
 
 func TestEmbeddedSetup(t *testing.T) {
-	r := filepath.Join(t.TempDir(), "install")
+	// Hosted Windows runners can place TEMP below redirected or short-name paths.
+	// Exercise a real parent directory without weakening the installer path guard.
+	parent, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := filepath.Join(parent, "install")
 	p := func(string) {}
 	if err := setup("install", r, p); err != nil {
 		t.Fatal(err)

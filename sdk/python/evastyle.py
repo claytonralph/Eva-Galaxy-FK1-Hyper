@@ -86,8 +86,9 @@ def rounded_panel(parent):
     art.bind('<Configure>',paint);return card
 
 def guided(parent,row,number,title,description):
-    card=rounded_panel(parent);card.grid(row=row,column=0,sticky='nsew',pady=(0,7));card.columnconfigure(2,weight=1);card.rowconfigure(0,weight=1)
-    rail=tk.Frame(card,bg=PANEL,width=205);rail.grid(row=0,column=0,sticky='ns',padx=(10,6),pady=8);rail.grid_propagate(False);rail.columnconfigure(1,weight=1)
+    card=rounded_panel(parent);card.grid(row=row,column=0,sticky='nsew',pady=(0,7));card.columnconfigure(0,minsize=221);card.columnconfigure(2,weight=1);card.rowconfigure(0,weight=1)
+    # Keep the guide column aligned across cards, but let wrapped labels request their full height.
+    rail=tk.Frame(card,bg=PANEL);rail.grid(row=0,column=0,sticky='nsew',padx=(10,6),pady=8);rail.columnconfigure(1,weight=1)
     badge=tk.Canvas(rail,width=26,height=26,bg=PANEL,highlightthickness=0);badge.grid(row=0,column=0,sticky='nw',padx=(0,7));badge.create_oval(1,1,25,25,fill='#2179e9',outline='');badge.create_text(13,13,text=str(number),fill='white',font=('TkDefaultFont',11,'bold'))
     ttk.Label(rail,text=title,style='Section.TLabel',wraplength=165).grid(row=0,column=1,sticky='nw')
     ttk.Label(rail,text=description,style='PanelMuted.TLabel',wraplength=190).grid(row=1,column=0,columnspan=2,sticky='nw',pady=(6,0))
