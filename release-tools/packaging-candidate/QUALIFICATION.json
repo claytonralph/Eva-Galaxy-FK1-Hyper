@@ -1,0 +1,32 @@
+{
+  "source_commit": "bab4f4864618d75e7779b2e6a1f13f0f244570e2",
+  "source_file_count": 788,
+  "root_manifest_entries": 787,
+  "canonical_manifest_entries": 514,
+  "native_qualification": {
+    "run_id": 50870253412,
+    "url": "https://github.com/claytonralph/Eva-Galaxy-FK1-Hyper/actions/runs/50870253412",
+    "jobs": {
+      "windows-source": "success",
+      "windows-desktop": "success",
+      "linux": "success"
+    },
+    "scope": "Windows managed engine/build and setup-core tests; Linux native engine, GUI and graphical installer fixture with external runner Python; binaries not retained"
+  },
+  "linux_endurance": {
+    "run_id": 50998880642,
+    "url": "https://github.com/claytonralph/Eva-Galaxy-FK1-Hyper/actions/runs/50998880642",
+    "job": "success",
+    "client_authenticated_epochs": 4096,
+    "server_authenticated_epochs": 4096,
+    "duration": "1h11m40.200327948s",
+    "scope": "native loopback capacity; not physical-host or full resource stability acceptance"
+  },
+  "open": [
+    "Windows managed real-principal service deployment and first launch/retirement",
+    "Linux actual bundled runtime qualification and distribution review",
+    "Independent security and external rollback-anchor review",
+    "Physical host/power loss testing",
+    "Binary signing and third-party redistribution clearance"
+  ]
+}

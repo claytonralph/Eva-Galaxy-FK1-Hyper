@@ -1,0 +1,154 @@
+name: Build release candidates
+on:
+  workflow_dispatch:
+    inputs:
+      acknowledge_candidate_scope:
+        description: 'Build and retain unsigned native test candidates (not a cleared public release; third-party distribution review required)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  GOTOOLCHAIN: local
+  GOWORK: off
+  GOPROXY: off
+  PYTHONDONTWRITEBYTECODE: '1'
+  BASELINE: bab4f4864618d75e7779b2e6a1f13f0f244570e2
+jobs:
+  linux-package:
+    if: inputs.acknowledge_candidate_scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: tooling
+      - uses: actions/checkout@v4
+        with:
+          ref: bab4f4864618d75e7779b2e6a1f13f0f244570e2
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Native runtime and display prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libtk8.6 libtcl8.6
+          python -B source/ci/check_source.py
+          test "$(git -C source rev-parse HEAD)" = "$BASELINE"
+      - name: Build sealed native Linux graphical package
+        run: xvfb-run -a python -B tooling/release-tools/packaging-candidate/build_linux_candidate.py source build/linux
+      - name: Qualify exact bundled runtime and actual installed application
+        run: |
+          set -euo pipefail
+          bundle=build/linux/Eva-Galaxy-Fk1-Hyper-1.0-Linux-x64
+          xvfb-run -a "$bundle/runtime/python" tooling/release-tools/packaging-candidate/test_packaged_linux.py "$bundle" build/linux/evidence
+          "$bundle/runtime/python" "$bundle/verify_package.py"
+          mkdir -p build/assets
+          tar -C build/linux -czf build/assets/Eva-Galaxy-Fk1-Hyper-1.0-Linux-x64-CANDIDATE.tar.gz Eva-Galaxy-Fk1-Hyper-1.0-Linux-x64
+          sha256sum build/assets/*.tar.gz > build/linux/evidence/package.sha256
+          cp build/linux/evidence/linux-packaged-setup.json build/assets/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-linux-evidence
+          path: build/linux/evidence/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-candidate-linux
+          path: |
+            build/assets/*.tar.gz
+            build/assets/linux-packaged-setup.json
+          if-no-files-found: error
+          retention-days: 7
+  windows-package:
+    if: inputs.acknowledge_candidate_scope
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: tooling
+      - uses: actions/checkout@v4
+        with:
+          ref: bab4f4864618d75e7779b2e6a1f13f0f244570e2
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - name: Rebuild managed engine and frozen desktop from qualified baseline
+        shell: pwsh
+        run: |
+          python -B source/ci/check_source.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C source rev-parse HEAD) -ne $env:BASELINE) { throw 'Unexpected source revision' }
+          New-Item -ItemType Directory -Force build | Out-Null
+          python -B source/release-tools/acquire_native_inputs.py build/native-inputs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & build/native-inputs/venv/Scripts/python.exe -B source/release-tools/build_native_desktop.py build/native-output --go build/native-inputs/go/bin/go.exe --dependency-provenance build/native-inputs/provenance.json --windows-broker
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Regenerate and test sealed managed setup (no privileged deployment)
+        shell: pwsh
+        run: |
+          & build/native-inputs/venv/Scripts/python.exe -B tooling/release-tools/packaging-candidate/build_windows_managed_candidate.py source build/native-output build/native-inputs/go/bin/go.exe build/windows
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force build/assets | Out-Null
+          python -B source/finalis/pack_tree.py build/windows/managed-candidate build/assets/Eva-Galaxy-Fk1-Hyper-1.0-Windows-x64-CANDIDATE.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-windows-evidence
+          path: |
+            build/native-output/evidence/
+            build/windows/evidence/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-candidate-windows
+          path: build/assets/*.zip
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    if: inputs.acknowledge_candidate_scope
+    needs: [linux-package, windows-package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: tooling
+      - uses: actions/checkout@v4
+        with:
+          ref: bab4f4864618d75e7779b2e6a1f13f0f244570e2
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-candidate-*
+          path: build/native
+      - name: Assemble source, SDK, developer kit, modules and both native candidates
+        run: |
+          python -B tooling/release-tools/packaging-candidate/assemble_release.py source build/distribution --native-dir build/native --tools tooling/release-tools/packaging-candidate
+          sha256sum build/distribution/Eva-Galaxy-Fk1-Hyper-1.0-RELEASE-CANDIDATES.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FK1-Hyper-1.0-FULL-RELEASE-CANDIDATES
+          path: build/distribution/Eva-Galaxy-Fk1-Hyper-1.0-RELEASE-CANDIDATES.zip
+          if-no-files-found: error
+          retention-days: 7
