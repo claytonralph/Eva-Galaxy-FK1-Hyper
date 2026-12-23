@@ -1,0 +1,71 @@
+name: Qualify exact release candidates
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qualify-release-candidates.yml'
+      - 'release-tools/qualification/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows-managed-lifecycle:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-candidate-windows
+          run-id: 51393302433
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Verify published candidate archive and produce dependency inventory
+        shell: pwsh
+        run: |
+          $zip = 'candidate/Eva-Galaxy-Fk1-Hyper-1.0-Windows-x64-CANDIDATE.zip'
+          python -B release-tools/qualification/audit_exact_candidates.py windows $zip evidence/windows-inventory.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive -LiteralPath $zip -DestinationPath package
+      - name: Qualify exact managed operation and inspect Authenticode certificates
+        shell: powershell
+        run: |
+          & release-tools/qualification/test_managed_exact.ps1 -Package package -Evidence evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-windows-qualification
+          path: evidence/*.json
+          if-no-files-found: warn
+          retention-days: 30
+  linux-distribution-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-candidate-linux
+          run-id: 51393302433
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Verify exact Linux archive and inventory native objects and notices
+        run: python -B release-tools/qualification/audit_exact_candidates.py linux candidate/Eva-Galaxy-Fk1-Hyper-1.0-Linux-x64-CANDIDATE.tar.gz evidence/linux-inventory.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-linux-distribution-inventory
+          path: evidence/*.json
+          if-no-files-found: warn
+          retention-days: 30
